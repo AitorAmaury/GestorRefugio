@@ -1,0 +1,57 @@
+[
+  {
+    "_id": "12345678Z",
+    "nombre": "Ane",
+    "apellidos": "Etxeberria Lopez",
+    "telefono": "600111222",
+    "direccion": "Calle Dato 5, Vitoria-Gasteiz",
+    "email": "ane.etxeberria@correo.example",
+    "fechaRegistro": {"$date": "2025-02-20T00:00:00Z"},
+    "preferencias": {"especies": ["Perro"], "edadMaxima": 6},
+    "eliminado": false
+  },
+  {
+    "_id": "23456789D",
+    "nombre": "Jon",
+    "apellidos": "Martinez Ruiz",
+    "telefono": "600222333",
+    "direccion": "Avenida Gasteiz 40, Vitoria-Gasteiz",
+    "email": "jon.martinez@correo.example",
+    "fechaRegistro": {"$date": "2026-11-05T00:00:00Z"},
+    "preferencias": {"especies": ["Gato"], "edadMaxima": 4},
+    "eliminado": false
+  },
+  {
+    "_id": "34567890V",
+    "nombre": "Maite",
+    "apellidos": "Sanchez Perez",
+    "telefono": "600333444",
+    "direccion": "Calle Florida 8, Vitoria-Gasteiz",
+    "email": "maite.sanchez@correo.example",
+    "fechaRegistro": {"$date": "2026-03-25T00:00:00Z"},
+    "preferencias": {"especies": ["Gato", "Conejo"], "edadMaxima": 3},
+    "eliminado": false
+  },
+  {
+    "_id": "45678901G",
+    "nombre": "Unai",
+    "apellidos": "Garcia Fernandez",
+    "telefono": "600444555",
+    "direccion": "Calle Postas 21, Vitoria-Gasteiz",
+    "email": "unai.garcia@correo.example",
+    "fechaRegistro": {"$date": "2026-06-15T00:00:00Z"},
+    "preferencias": {"especies": ["Conejo", "Gato"], "edadMaxima": 5},
+    "eliminado": false
+  },
+  {
+    "_id": "56789012B",
+    "nombre": "Leire",
+    "apellidos": "Ortiz Diaz",
+    "telefono": "600555666",
+    "direccion": "Calle Herreria 3, Vitoria-Gasteiz",
+    "email": "leire.ortiz@correo.example",
+    "fechaRegistro": {"$date": "2026-09-01T00:00:00Z"},
+    "preferencias": {"especies": ["Perro", "Gato"], "edadMaxima": 10},
+    "eliminado": false
+  }
+]

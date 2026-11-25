@@ -1,0 +1,19 @@
+[
+  {
+    "_id": 1,
+    "nombre": "Refugio Patas Felices",
+    "razonSocial": "Asociacion Protectora Patas Felices",
+    "cif": "G01234567",
+    "fechaApertura": {"$date": "2015-04-12T00:00:00Z"},
+    "direccion": {
+      "calle": "Calle Los Olmos 12",
+      "codigoPostal": "01008",
+      "ciudad": "Vitoria-Gasteiz",
+      "provincia": "Alava"
+    },
+    "contacto": {
+      "telefono": "945000000",
+      "email": "info@patasfelices.example"
+    }
+  }
+]

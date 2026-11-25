@@ -1,0 +1,50 @@
+[
+  {
+    "_id": 1,
+    "idAnimal": 1,
+    "dniAdoptante": "12345678Z",
+    "fechaSolicitud": {"$date": "2025-03-01T00:00:00Z"},
+    "fechaResolucion": {"$date": "2025-03-10T00:00:00Z"},
+    "estado": "aprobada",
+    "observaciones": "Vivienda con jardin, familia con experiencia",
+    "eliminado": false,
+    "seguimiento": [
+      {"fecha": {"$date": "2025-04-10T00:00:00Z"}, "comentario": "Visita a domicilio: Luna se ha adaptado bien"},
+      {"fecha": {"$date": "2025-09-15T00:00:00Z"}, "comentario": "Llamada de seguimiento: todo correcto"}
+    ]
+  },
+  {
+    "_id": 2,
+    "idAnimal": 3,
+    "dniAdoptante": "23456789D",
+    "fechaSolicitud": {"$date": "2026-11-10T00:00:00Z"},
+    "estado": "pendiente",
+    "observaciones": "Pendiente de visita al domicilio",
+    "eliminado": false,
+    "seguimiento": []
+  },
+  {
+    "_id": 3,
+    "idAnimal": 5,
+    "dniAdoptante": "34567890V",
+    "fechaSolicitud": {"$date": "2026-04-02T00:00:00Z"},
+    "fechaResolucion": {"$date": "2026-04-09T00:00:00Z"},
+    "estado": "rechazada",
+    "observaciones": "El contrato de alquiler no permite mascotas",
+    "eliminado": false,
+    "seguimiento": []
+  },
+  {
+    "_id": 4,
+    "idAnimal": 6,
+    "dniAdoptante": "45678901G",
+    "fechaSolicitud": {"$date": "2026-06-20T00:00:00Z"},
+    "fechaResolucion": {"$date": "2026-06-27T00:00:00Z"},
+    "estado": "aprobada",
+    "observaciones": "Adoptante con experiencia en conejos",
+    "eliminado": false,
+    "seguimiento": [
+      {"fecha": {"$date": "2026-08-01T00:00:00Z"}, "comentario": "Llamada de seguimiento: Coco come bien y esta activo"}
+    ]
+  }
+]

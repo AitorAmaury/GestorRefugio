@@ -1,0 +1,95 @@
+[
+  {
+    "_id": 1,
+    "nombre": "Luna",
+    "especie": "Perro",
+    "raza": "Labrador",
+    "edad": 3,
+    "sexo": "Hembra",
+    "descripcion": "Perra carinosa y muy activa, se lleva bien con ninos",
+    "fechaIngreso": {"$date": "2025-02-10T00:00:00Z"},
+    "estado": "adoptado",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2025-02-12T00:00:00Z"}, "tipo": "Vacunacion", "descripcion": "Vacuna polivalente y antirrabica", "veterinario": "Dra. Ruiz"},
+      {"fecha": {"$date": "2025-02-28T00:00:00Z"}, "tipo": "Esterilizacion", "descripcion": "Operacion sin complicaciones", "veterinario": "Dra. Ruiz"}
+    ]
+  },
+  {
+    "_id": 2,
+    "nombre": "Max",
+    "especie": "Perro",
+    "raza": "Pastor Aleman",
+    "edad": 5,
+    "sexo": "Macho",
+    "descripcion": "Perro tranquilo, necesita espacio para correr",
+    "fechaIngreso": {"$date": "2025-05-20T00:00:00Z"},
+    "estado": "disponible",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2025-05-22T00:00:00Z"}, "tipo": "Desparasitacion", "descripcion": "Tratamiento interno y externo", "veterinario": "Dr. Garcia"}
+    ]
+  },
+  {
+    "_id": 3,
+    "nombre": "Misu",
+    "especie": "Gato",
+    "raza": "Europeo",
+    "edad": 2,
+    "sexo": "Hembra",
+    "descripcion": "Gata timida que se acostumbra rapido a la casa",
+    "fechaIngreso": {"$date": "2025-09-03T00:00:00Z"},
+    "estado": "reservado",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2025-09-05T00:00:00Z"}, "tipo": "Vacunacion", "descripcion": "Vacuna trivalente felina", "veterinario": "Dra. Ruiz"}
+    ]
+  },
+  {
+    "_id": 4,
+    "nombre": "Toby",
+    "especie": "Perro",
+    "raza": "Beagle",
+    "edad": 7,
+    "sexo": "Macho",
+    "descripcion": "Perro mayor, muy sociable",
+    "fechaIngreso": {"$date": "2026-01-15T00:00:00Z"},
+    "estado": "en tratamiento",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2026-01-17T00:00:00Z"}, "tipo": "Revision", "descripcion": "Problemas en la cadera", "veterinario": "Dr. Garcia"},
+      {"fecha": {"$date": "2026-02-03T00:00:00Z"}, "tipo": "Operacion", "descripcion": "Cirugia de cadera", "veterinario": "Dr. Garcia"},
+      {"fecha": {"$date": "2026-03-10T00:00:00Z"}, "tipo": "Revision", "descripcion": "Recuperacion correcta, continua con rehabilitacion", "veterinario": "Dr. Garcia"}
+    ]
+  },
+  {
+    "_id": 5,
+    "nombre": "Nala",
+    "especie": "Gato",
+    "raza": "Siames",
+    "edad": 1,
+    "sexo": "Hembra",
+    "descripcion": "Gatita juguetona",
+    "fechaIngreso": {"$date": "2026-03-08T00:00:00Z"},
+    "estado": "disponible",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2026-03-10T00:00:00Z"}, "tipo": "Vacunacion", "descripcion": "Vacuna trivalente felina", "veterinario": "Dra. Ruiz"}
+    ]
+  },
+  {
+    "_id": 6,
+    "nombre": "Coco",
+    "especie": "Conejo",
+    "raza": "Enano",
+    "edad": 2,
+    "sexo": "Macho",
+    "descripcion": "Conejo tranquilo, acostumbrado a las personas",
+    "fechaIngreso": {"$date": "2026-06-12T00:00:00Z"},
+    "estado": "adoptado",
+    "eliminado": false,
+    "historialMedico": [
+      {"fecha": {"$date": "2026-06-14T00:00:00Z"}, "tipo": "Revision", "descripcion": "Estado general correcto", "veterinario": "Dr. Garcia"}
+    ]
+  }
+]vvvv
