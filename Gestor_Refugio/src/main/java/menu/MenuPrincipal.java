@@ -3,7 +3,7 @@ package menu;
 import dao.RefugioDao;
 import idao.IRefugioDao;
 import models.Refugio;
-import utils.FechasUtil;
+import utils.FechaUtils;
 import utils.Validaciones;
 
 import java.util.Scanner;
@@ -67,7 +67,7 @@ public class MenuPrincipal {
             System.out.println("Nombre: " + refugio.getNombre());
             System.out.println("Razon social: " + refugio.getRazonSocial());
             System.out.println("CIF: " + refugio.getCif());
-            System.out.println("Fecha de apertura: " + FechasUtil.formatear(refugio.getFechaApertura()));
+            System.out.println("Fecha de apertura: " + FechaUtils.formatear(refugio.getFechaApertura()));
             System.out.println("Direccion: " + refugio.getCalle() + ", " + refugio.getCodigoPostal()
                     + " " + refugio.getCiudad() + " (" + refugio.getProvincia() + ")");
             System.out.println("Telefono: " + refugio.getTelefono());
