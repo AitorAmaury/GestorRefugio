@@ -31,7 +31,7 @@ public class RefugioDao implements IRefugioDao {
             refugio.setNombre(doc.getString("nombre"));
             refugio.setRazonSocial(doc.getString("razonSocial"));
             refugio.setCif(doc.getString("cif"));
-            refugio.setFechaApertura(FechasUtil.aLocalDate(doc.getDate("fechaApertura")));
+            refugio.setFechaApertura(FechaUtils.aLocalDate(doc.getDate("fechaApertura")));
 
             // Subdocumentos embebidos
             Document direccion = doc.get("direccion", Document.class);

@@ -92,4 +92,4 @@
       {"fecha": {"$date": "2026-06-14T00:00:00Z"}, "tipo": "Revision", "descripcion": "Estado general correcto", "veterinario": "Dr. Garcia"}
     ]
   }
-]vvvv
+]

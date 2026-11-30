@@ -24,7 +24,7 @@ public class MenuPrincipal {
         while (opcion != 0) {
             mostrarDatosRefugio();
 
-            System.out.println("1. Gestion del refugio");
+            System.out.println("1. Gestionar animales, adoptantes y adopciones");
             System.out.println("2. Modificar datos del refugio");
             System.out.println("0. Salir");
             System.out.println("Elige una opcion:");
