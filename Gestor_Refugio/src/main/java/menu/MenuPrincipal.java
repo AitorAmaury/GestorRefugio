@@ -40,7 +40,8 @@ public class MenuPrincipal {
 
             switch (opcion) {
                 case 1:
-                    System.out.println("La gestion del refugio estara disponible en el siguiente paso");
+                    MenuGestion menuGestion = new MenuGestion(sc);
+                    menuGestion.iniciar();
                     break;
                 case 2:
                     modificarDatosRefugio();
