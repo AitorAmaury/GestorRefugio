@@ -57,13 +57,13 @@ public class MenuAnimales {
                     altaAnimal();
                     break;
                 case 4:
-                    System.out.println("La modificacion estara disponible en el siguiente paso");
+                    modificarAnimal();
                     break;
                 case 5:
-                    System.out.println("La baja estara disponible en el siguiente paso");
+                    bajaAnimal();
                     break;
                 case 6:
-                    System.out.println("El historial medico estara disponible en el siguiente paso");
+                    anadirRegistroMedico();
                     break;
                 case 0:
                     break;
@@ -179,7 +179,7 @@ public class MenuAnimales {
         int edad = 0;
         correcto = false;
         while (!correcto) {
-            System.out.println("Edad en anios:");
+            System.out.println("Edad en años:");
             String entrada = sc.nextLine().trim();
             try {
                 edad = Integer.parseInt(entrada);
@@ -260,6 +260,307 @@ public class MenuAnimales {
             System.out.println("Animal dado de alta correctamente con el id " + animal.getId());
         } else {
             System.out.println("No se ha podido dar de alta el animal");
+        }
+    }
+
+    private void modificarAnimal() {
+        System.out.println("Id del animal a modificar:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Animal animal = animalDao.buscarPorId(id);
+        if (animal == null) {
+            System.out.println("Error: no existe ningun animal con ese id");
+            return;
+        }
+
+        System.out.println("Modificar animal (pulsa Enter para dejar un dato igual)");
+
+        String nombre = animal.getNombre();
+        boolean correcto = false;
+        while (!correcto) {
+            System.out.println("Nombre actual: " + animal.getNombre());
+            System.out.println("Nombre:");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esTextoValido(entrada)) {
+                nombre = entrada;
+                correcto = true;
+            } else {
+                System.out.println("Error: el texto no puede superar los 100 caracteres");
+            }
+        }
+
+        String especie = animal.getEspecie();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Especie actual: " + animal.getEspecie());
+            System.out.println("Especie:");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esTextoValido(entrada)) {
+                especie = entrada;
+                correcto = true;
+            } else {
+                System.out.println("Error: el texto no puede superar los 100 caracteres");
+            }
+        }
+
+        String raza = animal.getRaza();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Raza actual: " + animal.getRaza());
+            System.out.println("Raza:");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esTextoValido(entrada)) {
+                raza = entrada;
+                correcto = true;
+            } else {
+                System.out.println("Error: el texto no puede superar los 100 caracteres");
+            }
+        }
+
+        int edad = animal.getEdad();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Edad actual: " + animal.getEdad());
+            System.out.println("Edad en anios:");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else {
+                try {
+                    int edadLeida = Integer.parseInt(entrada);
+                    if (Validaciones.esEdadValida(edadLeida)) {
+                        edad = edadLeida;
+                        correcto = true;
+                    } else {
+                        System.out.println("Error: la edad debe estar entre 0 y 40");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Error: la edad debe ser un numero entero");
+                }
+            }
+        }
+
+        String sexo = animal.getSexo();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Sexo actual: " + animal.getSexo());
+            System.out.println("Sexo (Macho o Hembra):");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esSexoValido(entrada)) {
+                if (entrada.equalsIgnoreCase("Macho")) {
+                    sexo = "Macho";
+                } else {
+                    sexo = "Hembra";
+                }
+                correcto = true;
+            } else {
+                System.out.println("Error: el sexo debe ser Macho o Hembra");
+            }
+        }
+
+        String descripcion = animal.getDescripcion();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Descripcion actual: " + animal.getDescripcion());
+            System.out.println("Descripcion:");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esTextoValido(entrada)) {
+                descripcion = entrada;
+                correcto = true;
+            } else {
+                System.out.println("Error: el texto no puede superar los 100 caracteres");
+            }
+        }
+
+        // El estado solo se cambia a mano entre disponible y en tratamiento.
+        // Si esta reservado o adoptado lo controlan las adopciones.
+        String estado = animal.getEstado();
+        if (estado.equals("disponible") || estado.equals("en tratamiento")) {
+            correcto = false;
+            while (!correcto) {
+                System.out.println("Estado actual: " + animal.getEstado());
+                System.out.println("1. disponible");
+                System.out.println("2. en tratamiento");
+                System.out.println("Estado (Enter para dejarlo igual):");
+                String entrada = sc.nextLine().trim();
+                if (entrada.isEmpty()) {
+                    correcto = true;
+                } else if (entrada.equals("1")) {
+                    estado = "disponible";
+                    correcto = true;
+                } else if (entrada.equals("2")) {
+                    estado = "en tratamiento";
+                    correcto = true;
+                } else {
+                    System.out.println("Error: elige 1 o 2");
+                }
+            }
+        } else {
+            System.out.println("El estado (" + estado + ") lo controlan las adopciones y no se puede cambiar aqui");
+        }
+
+        animal.setNombre(nombre);
+        animal.setEspecie(especie);
+        animal.setRaza(raza);
+        animal.setEdad(edad);
+        animal.setSexo(sexo);
+        animal.setDescripcion(descripcion);
+        animal.setEstado(estado);
+
+        boolean guardado = animalDao.modificar(animal);
+        if (guardado) {
+            System.out.println("Animal modificado correctamente");
+        } else {
+            System.out.println("No se ha podido modificar el animal");
+        }
+    }
+
+    private void bajaAnimal() {
+        System.out.println("Id del animal a dar de baja:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Animal animal = animalDao.buscarPorId(id);
+        if (animal == null) {
+            System.out.println("Error: no existe ningun animal con ese id");
+            return;
+        }
+
+        if (animalDao.tieneAdopcionesActivas(id)) {
+            System.out.println("Error: " + animal.getNombre()
+                    + " tiene adopciones pendientes o aprobadas y no se puede dar de baja");
+            return;
+        }
+
+        System.out.println("Seguro que quieres dar de baja a " + animal.getNombre() + "? (s/n)");
+        String respuesta = sc.nextLine().trim();
+
+        if (!respuesta.equalsIgnoreCase("s")) {
+            System.out.println("Baja cancelada");
+            return;
+        }
+
+        boolean baja = animalDao.darDeBaja(id);
+        if (baja) {
+            System.out.println("Animal dado de baja correctamente");
+        } else {
+            System.out.println("No se ha podido dar de baja el animal");
+        }
+    }
+
+    private void anadirRegistroMedico() {
+        System.out.println("Id del animal:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Animal animal = animalDao.buscarPorId(id);
+        if (animal == null) {
+            System.out.println("Error: no existe ningun animal con ese id");
+            return;
+        }
+
+        System.out.println("Registro medico para " + animal.getNombre());
+
+        LocalDate fecha = LocalDate.now();
+        boolean correcto = false;
+        while (!correcto) {
+            System.out.println("Fecha (dd/MM/aaaa, Enter para hoy):");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                fecha = LocalDate.now();
+                correcto = true;
+            } else {
+                LocalDate fechaLeida = FechaUtils.parsear(entrada);
+                if (fechaLeida == null) {
+                    System.out.println("Error: fecha no valida, usa el formato dd/MM/aaaa");
+                } else if (fechaLeida.isAfter(LocalDate.now())) {
+                    System.out.println("Error: la fecha no puede ser futura");
+                } else {
+                    fecha = fechaLeida;
+                    correcto = true;
+                }
+            }
+        }
+
+        String tipo = "";
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Tipo (vacunacion, revision, operacion...):");
+            tipo = sc.nextLine().trim();
+            if (Validaciones.esTextoValido(tipo)) {
+                correcto = true;
+            } else {
+                System.out.println("Error: el tipo no puede estar vacio ni superar los 100 caracteres");
+            }
+        }
+
+        String descripcion = "";
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Descripcion:");
+            descripcion = sc.nextLine().trim();
+            if (Validaciones.esTextoValido(descripcion)) {
+                correcto = true;
+            } else {
+                System.out.println("Error: la descripcion no puede estar vacia ni superar los 100 caracteres");
+            }
+        }
+
+        String veterinario = "";
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Veterinario:");
+            veterinario = sc.nextLine().trim();
+            if (Validaciones.esTextoValido(veterinario)) {
+                correcto = true;
+            } else {
+                System.out.println("Error: el nombre del veterinario no puede estar vacio ni superar los 100 caracteres");
+            }
+        }
+
+        RegistroMedico registro = new RegistroMedico();
+        registro.setFecha(fecha);
+        registro.setTipo(tipo);
+        registro.setDescripcion(descripcion);
+        registro.setVeterinario(veterinario);
+
+        boolean guardado = animalDao.anadirRegistroMedico(id, registro);
+        if (guardado) {
+            System.out.println("Registro medico anadido correctamente");
+        } else {
+            System.out.println("No se ha podido anadir el registro medico");
         }
     }
 }
