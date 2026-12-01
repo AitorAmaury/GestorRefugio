@@ -8,6 +8,7 @@ public class MenuGestion {
     private MenuAnimales menuAnimales;
     private MenuAdoptantes menuAdoptantes;
     private MenuAdopciones menuAdopciones;
+    private MenuExportacion menuExportacion;
 
     // Se comparte el mismo Scanner entre todos los menus
     public MenuGestion(Scanner sc) {
@@ -15,6 +16,7 @@ public class MenuGestion {
         menuAnimales = new MenuAnimales(sc);
         menuAdoptantes = new MenuAdoptantes(sc);
         menuAdopciones = new MenuAdopciones(sc);
+        menuExportacion = new MenuExportacion(sc);
     }
 
     public void iniciar() {
@@ -26,7 +28,8 @@ public class MenuGestion {
             System.out.println("1. Animales");
             System.out.println("2. Adoptantes");
             System.out.println("3. Adopciones");
-            System.out.println("4. Metadatos de la base de datos");
+            System.out.println("4. Exportar datos (JSON / XML)");
+            System.out.println("5. Metadatos de la base de datos");
             System.out.println("0. Volver");
             System.out.println("Elige una opcion:");
             String texto = sc.nextLine();
@@ -50,7 +53,10 @@ public class MenuGestion {
                     menuAdopciones.iniciar();
                     break;
                 case 4:
-                    System.out.println("Los metadatos estaran disponibles en un paso posterior");
+                    menuExportacion.iniciar();
+                    break;
+                case 5:
+                    System.out.println("Los metadatos estaran disponibles en el siguiente paso");
                     break;
                 case 0:
                     break;
