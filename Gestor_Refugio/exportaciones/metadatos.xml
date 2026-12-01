@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<metadatos>
+  <metadato>
+    <baseDatos>refugio_animales</baseDatos>
+    <colecciones>
+      <elemento>
+        <nombre>refugio</nombre>
+        <numeroDocumentos>1</numeroDocumentos>
+        <indices>
+          <elemento>
+            <nombre>_id_</nombre>
+            <campos>_id (1)</campos>
+            <tipo>simple</tipo>
+            <unico>true</unico>
+          </elemento>
+        </indices>
+      </elemento>
+      <elemento>
+        <nombre>animales</nombre>
+        <numeroDocumentos>7</numeroDocumentos>
+        <indices>
+          <elemento>
+            <nombre>_id_</nombre>
+            <campos>_id (1)</campos>
+            <tipo>simple</tipo>
+            <unico>true</unico>
+          </elemento>
+          <elemento>
+            <nombre>estado_1</nombre>
+            <campos>estado (1)</campos>
+            <tipo>simple</tipo>
+            <unico>false</unico>
+          </elemento>
+        </indices>
+      </elemento>
+      <elemento>
+        <nombre>adoptantes</nombre>
+        <numeroDocumentos>5</numeroDocumentos>
+        <indices>
+          <elemento>
+            <nombre>_id_</nombre>
+            <campos>_id (1)</campos>
+            <tipo>simple</tipo>
+            <unico>true</unico>
+          </elemento>
+          <elemento>
+            <nombre>apellidos_1</nombre>
+            <campos>apellidos (1)</campos>
+            <tipo>simple</tipo>
+            <unico>false</unico>
+          </elemento>
+        </indices>
+      </elemento>
+      <elemento>
+        <nombre>adopciones</nombre>
+        <numeroDocumentos>6</numeroDocumentos>
+        <indices>
+          <elemento>
+            <nombre>_id_</nombre>
+            <campos>_id (1)</campos>
+            <tipo>simple</tipo>
+            <unico>true</unico>
+          </elemento>
+          <elemento>
+            <nombre>dniAdoptante_1</nombre>
+            <campos>dniAdoptante (1)</campos>
+            <tipo>simple</tipo>
+            <unico>false</unico>
+          </elemento>
+          <elemento>
+            <nombre>idAnimal_1</nombre>
+            <campos>idAnimal (1)</campos>
+            <tipo>simple</tipo>
+            <unico>false</unico>
+          </elemento>
+        </indices>
+      </elemento>
+    </colecciones>
+  </metadato>
+</metadatos>

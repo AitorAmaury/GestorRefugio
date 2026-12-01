@@ -9,6 +9,7 @@ public class MenuGestion {
     private MenuAdoptantes menuAdoptantes;
     private MenuAdopciones menuAdopciones;
     private MenuExportacion menuExportacion;
+    private MenuMetadatos menuMetadatos;
 
     // Se comparte el mismo Scanner entre todos los menus
     public MenuGestion(Scanner sc) {
@@ -17,6 +18,7 @@ public class MenuGestion {
         menuAdoptantes = new MenuAdoptantes(sc);
         menuAdopciones = new MenuAdopciones(sc);
         menuExportacion = new MenuExportacion(sc);
+        menuMetadatos = new MenuMetadatos(sc);
     }
 
     public void iniciar() {
@@ -56,7 +58,7 @@ public class MenuGestion {
                     menuExportacion.iniciar();
                     break;
                 case 5:
-                    System.out.println("Los metadatos estaran disponibles en el siguiente paso");
+                    menuMetadatos.iniciar();
                     break;
                 case 0:
                     break;

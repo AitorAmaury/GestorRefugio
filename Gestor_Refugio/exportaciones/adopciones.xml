@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<adopciones>
+  <adopcion>
+    <_id>1</_id>
+    <idAnimal>1</idAnimal>
+    <dniAdoptante>12345678Z</dniAdoptante>
+    <fechaSolicitud>01/03/2025</fechaSolicitud>
+    <fechaResolucion>10/03/2025</fechaResolucion>
+    <estado>aprobada</estado>
+    <observaciones>Vivienda con jardin, familia con experiencia</observaciones>
+    <seguimiento>
+      <elemento>
+        <fecha>10/04/2025</fecha>
+        <comentario>Visita a domicilio: Luna se ha adaptado bien</comentario>
+      </elemento>
+      <elemento>
+        <fecha>15/09/2025</fecha>
+        <comentario>Llamada de seguimiento: todo correcto</comentario>
+      </elemento>
+    </seguimiento>
+  </adopcion>
+  <adopcion>
+    <_id>2</_id>
+    <idAnimal>3</idAnimal>
+    <dniAdoptante>23456789D</dniAdoptante>
+    <fechaSolicitud>10/11/2026</fechaSolicitud>
+    <estado>pendiente</estado>
+    <observaciones>Pendiente de visita al domicilio</observaciones>
+    <seguimiento/>
+  </adopcion>
+  <adopcion>
+    <_id>3</_id>
+    <idAnimal>5</idAnimal>
+    <dniAdoptante>34567890V</dniAdoptante>
+    <fechaSolicitud>02/04/2026</fechaSolicitud>
+    <fechaResolucion>09/04/2026</fechaResolucion>
+    <estado>rechazada</estado>
+    <observaciones>El contrato de alquiler no permite mascotas</observaciones>
+    <seguimiento/>
+  </adopcion>
+  <adopcion>
+    <_id>4</_id>
+    <idAnimal>6</idAnimal>
+    <dniAdoptante>45678901G</dniAdoptante>
+    <fechaSolicitud>20/06/2026</fechaSolicitud>
+    <fechaResolucion>27/06/2026</fechaResolucion>
+    <estado>aprobada</estado>
+    <observaciones>Adoptante con experiencia en conejos</observaciones>
+    <seguimiento>
+      <elemento>
+        <fecha>01/08/2026</fecha>
+        <comentario>Llamada de seguimiento: Coco come bien y esta activo</comentario>
+      </elemento>
+    </seguimiento>
+  </adopcion>
+  <adopcion>
+    <_id>5</_id>
+    <idAnimal>2</idAnimal>
+    <dniAdoptante>56789012B</dniAdoptante>
+    <fechaSolicitud>01/12/2026</fechaSolicitud>
+    <estado>aprobada</estado>
+    <observaciones/>
+    <seguimiento/>
+    <fechaResolucion>01/12/2026</fechaResolucion>
+  </adopcion>
+  <adopcion>
+    <_id>6</_id>
+    <idAnimal>5</idAnimal>
+    <dniAdoptante>12345678Z</dniAdoptante>
+    <fechaSolicitud>01/12/2026</fechaSolicitud>
+    <estado>rechazada</estado>
+    <observaciones/>
+    <seguimiento/>
+    <fechaResolucion>01/12/2026</fechaResolucion>
+  </adopcion>
+</adopciones>

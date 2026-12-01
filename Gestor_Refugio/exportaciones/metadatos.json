@@ -1,0 +1,81 @@
+{
+  "metadatos": [
+    {
+      "baseDatos": "refugio_animales",
+      "colecciones": [
+        {
+          "nombre": "refugio",
+          "numeroDocumentos": 1,
+          "indices": [
+            {
+              "nombre": "_id_",
+              "campos": "_id (1)",
+              "tipo": "simple",
+              "unico": true
+            }
+          ]
+        },
+        {
+          "nombre": "animales",
+          "numeroDocumentos": 7,
+          "indices": [
+            {
+              "nombre": "_id_",
+              "campos": "_id (1)",
+              "tipo": "simple",
+              "unico": true
+            },
+            {
+              "nombre": "estado_1",
+              "campos": "estado (1)",
+              "tipo": "simple",
+              "unico": false
+            }
+          ]
+        },
+        {
+          "nombre": "adoptantes",
+          "numeroDocumentos": 5,
+          "indices": [
+            {
+              "nombre": "_id_",
+              "campos": "_id (1)",
+              "tipo": "simple",
+              "unico": true
+            },
+            {
+              "nombre": "apellidos_1",
+              "campos": "apellidos (1)",
+              "tipo": "simple",
+              "unico": false
+            }
+          ]
+        },
+        {
+          "nombre": "adopciones",
+          "numeroDocumentos": 6,
+          "indices": [
+            {
+              "nombre": "_id_",
+              "campos": "_id (1)",
+              "tipo": "simple",
+              "unico": true
+            },
+            {
+              "nombre": "dniAdoptante_1",
+              "campos": "dniAdoptante (1)",
+              "tipo": "simple",
+              "unico": false
+            },
+            {
+              "nombre": "idAnimal_1",
+              "campos": "idAnimal (1)",
+              "tipo": "simple",
+              "unico": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
