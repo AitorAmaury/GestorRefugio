@@ -1,8 +1,14 @@
 package menu;
 
+import dao.AdopcionDao;
 import dao.AdoptanteDao;
+import dao.AnimalDao;
+import idao.IAdopcionDao;
 import idao.IAdoptanteDao;
+import idao.IAnimalDao;
+import models.Adopcion;
 import models.Adoptante;
+import models.Animal;
 import utils.FechaUtils;
 import utils.Validaciones;
 
@@ -15,10 +21,14 @@ public class MenuAdoptantes {
 
     private Scanner sc;
     private IAdoptanteDao adoptanteDao;
+    private IAdopcionDao adopcionDao;
+    private IAnimalDao animalDao;
 
     public MenuAdoptantes(Scanner sc) {
         this.sc = sc;
         adoptanteDao = new AdoptanteDao();
+        adopcionDao = new AdopcionDao();
+        animalDao = new AnimalDao();
     }
 
     public void iniciar() {
@@ -28,7 +38,7 @@ public class MenuAdoptantes {
             System.out.println();
             System.out.println("===== ADOPTANTES =====");
             System.out.println("1. Listar adoptantes");
-            System.out.println("2. Ver ficha de un adoptante");
+            System.out.println("2. Ver ficha de un adoptante (con sus solicitudes y adopciones)");
             System.out.println("3. Dar de alta un adoptante");
             System.out.println("4. Modificar un adoptante");
             System.out.println("5. Dar de baja un adoptante");
@@ -67,6 +77,15 @@ public class MenuAdoptantes {
                     break;
             }
         }
+    }
+
+    // Busca el nombre del animal a partir de la referencia guardada en la adopcion
+    private String nombreAnimal(int idAnimal) {
+        Animal animal = animalDao.buscarPorId(idAnimal);
+        if (animal == null) {
+            return "(animal dado de baja)";
+        }
+        return animal.getNombre();
     }
 
     private void listarAdoptantes() {
@@ -111,6 +130,36 @@ public class MenuAdoptantes {
         System.out.println("Preferencias:");
         System.out.println("  Especies: " + String.join(", ", adoptante.getEspeciesPreferidas()));
         System.out.println("  Edad maxima del animal: " + adoptante.getEdadMaximaPreferida() + " anios");
+
+        // Consulta cruzada: se buscan en la coleccion adopciones las que apuntan a este DNI
+        List<Adopcion> adopciones = adopcionDao.listarPorAdoptante(adoptante.getDni());
+
+        System.out.println("Solicitudes pendientes:");
+        boolean hayPendientes = false;
+        for (Adopcion adopcion : adopciones) {
+            if (adopcion.getEstado().equals("pendiente")) {
+                System.out.println("  - adopcion " + adopcion.getId() + " | " + nombreAnimal(adopcion.getIdAnimal())
+                        + " | solicitada el " + FechaUtils.formatear(adopcion.getFechaSolicitud()));
+                hayPendientes = true;
+            }
+        }
+        if (!hayPendientes) {
+            System.out.println("  (ninguna)");
+        }
+
+        System.out.println("Adopciones resueltas:");
+        boolean hayResueltas = false;
+        for (Adopcion adopcion : adopciones) {
+            if (!adopcion.getEstado().equals("pendiente")) {
+                System.out.println("  - adopcion " + adopcion.getId() + " | " + nombreAnimal(adopcion.getIdAnimal())
+                        + " | " + adopcion.getEstado()
+                        + " el " + FechaUtils.formatear(adopcion.getFechaResolucion()));
+                hayResueltas = true;
+            }
+        }
+        if (!hayResueltas) {
+            System.out.println("  (ninguna)");
+        }
     }
 
     private void altaAdoptante() {
