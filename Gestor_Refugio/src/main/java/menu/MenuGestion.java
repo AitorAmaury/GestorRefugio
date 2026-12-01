@@ -7,12 +7,14 @@ public class MenuGestion {
     private Scanner sc;
     private MenuAnimales menuAnimales;
     private MenuAdoptantes menuAdoptantes;
+    private MenuAdopciones menuAdopciones;
 
     // Se comparte el mismo Scanner entre todos los menus
     public MenuGestion(Scanner sc) {
         this.sc = sc;
         menuAnimales = new MenuAnimales(sc);
         menuAdoptantes = new MenuAdoptantes(sc);
+        menuAdopciones = new MenuAdopciones(sc);
     }
 
     public void iniciar() {
@@ -45,7 +47,7 @@ public class MenuGestion {
                     menuAdoptantes.iniciar();
                     break;
                 case 3:
-                    System.out.println("Las adopciones estaran disponibles en un paso posterior");
+                    menuAdopciones.iniciar();
                     break;
                 case 4:
                     System.out.println("Los metadatos estaran disponibles en un paso posterior");

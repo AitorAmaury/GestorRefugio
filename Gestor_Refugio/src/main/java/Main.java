@@ -19,4 +19,3 @@ public class Main {
         conexion.cerrar();
     }
 }
-//comprobar el ejecutable y seguir haciendo
