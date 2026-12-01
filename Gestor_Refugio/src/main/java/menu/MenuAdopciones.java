@@ -67,13 +67,13 @@ public class MenuAdopciones {
                     registrarSolicitud();
                     break;
                 case 4:
-                    System.out.println("La resolucion estara disponible en el siguiente paso");
+                    resolverSolicitud();
                     break;
                 case 5:
-                    System.out.println("El seguimiento estara disponible en el siguiente paso");
+                    anadirSeguimiento();
                     break;
                 case 6:
-                    System.out.println("La baja estara disponible en el siguiente paso");
+                    bajaAdopcion();
                     break;
                 case 0:
                     break;
@@ -235,6 +235,192 @@ public class MenuAdopciones {
                     + ". " + animal.getNombre() + " pasa a estar reservado");
         } else {
             System.out.println("No se ha podido registrar la solicitud");
+        }
+    }
+
+    private void resolverSolicitud() {
+        System.out.println("Id de la adopcion a resolver:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Adopcion adopcion = adopcionDao.buscarPorId(id);
+        if (adopcion == null) {
+            System.out.println("Error: no existe ninguna adopcion con ese id");
+            return;
+        }
+
+        if (!adopcion.getEstado().equals("pendiente")) {
+            System.out.println("Error: solo se pueden resolver solicitudes pendientes (esta adopcion esta "
+                    + adopcion.getEstado() + ")");
+            return;
+        }
+
+        System.out.println("Solicitud de " + nombreAdoptante(adopcion.getDniAdoptante())
+                + " para " + nombreAnimal(adopcion.getIdAnimal()));
+
+        String nuevoEstado = "";
+        boolean correcto = false;
+        while (!correcto) {
+            System.out.println("Resolucion:");
+            System.out.println("1. aprobar");
+            System.out.println("2. rechazar");
+            String entrada = sc.nextLine().trim();
+            if (entrada.equals("1")) {
+                nuevoEstado = "aprobada";
+                correcto = true;
+            } else if (entrada.equals("2")) {
+                nuevoEstado = "rechazada";
+                correcto = true;
+            } else {
+                System.out.println("Error: elige 1 o 2");
+            }
+        }
+
+        String observaciones = adopcion.getObservaciones();
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Observaciones actuales: " + adopcion.getObservaciones());
+            System.out.println("Observaciones (Enter para dejarlas igual):");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                correcto = true;
+            } else if (Validaciones.esTextoValido(entrada)) {
+                observaciones = entrada;
+                correcto = true;
+            } else {
+                System.out.println("Error: las observaciones no pueden superar los 100 caracteres");
+            }
+        }
+
+        // La fecha de resolucion es la del dia en que se resuelve
+        boolean resuelta = adopcionDao.resolver(id, nuevoEstado, LocalDate.now(), observaciones);
+        if (resuelta) {
+            System.out.println("Solicitud " + nuevoEstado + " correctamente");
+        } else {
+            System.out.println("No se ha podido resolver la solicitud");
+        }
+    }
+
+    private void anadirSeguimiento() {
+        System.out.println("Id de la adopcion:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Adopcion adopcion = adopcionDao.buscarPorId(id);
+        if (adopcion == null) {
+            System.out.println("Error: no existe ninguna adopcion con ese id");
+            return;
+        }
+
+        if (!adopcion.getEstado().equals("aprobada")) {
+            System.out.println("Error: solo se puede hacer seguimiento de adopciones aprobadas (esta adopcion esta "
+                    + adopcion.getEstado() + ")");
+            return;
+        }
+
+        LocalDate fecha = LocalDate.now();
+        boolean correcto = false;
+        while (!correcto) {
+            System.out.println("Fecha del seguimiento (dd/MM/aaaa, Enter para hoy):");
+            String entrada = sc.nextLine().trim();
+            if (entrada.isEmpty()) {
+                fecha = LocalDate.now();
+                correcto = true;
+            } else {
+                LocalDate fechaLeida = FechaUtils.parsear(entrada);
+                if (fechaLeida == null) {
+                    System.out.println("Error: fecha no valida, usa el formato dd/MM/aaaa");
+                } else if (fechaLeida.isAfter(LocalDate.now())) {
+                    System.out.println("Error: la fecha no puede ser futura");
+                } else if (adopcion.getFechaResolucion() != null && fechaLeida.isBefore(adopcion.getFechaResolucion())) {
+                    System.out.println("Error: el seguimiento no puede ser anterior a la aprobacion ("
+                            + FechaUtils.formatear(adopcion.getFechaResolucion()) + ")");
+                } else {
+                    fecha = fechaLeida;
+                    correcto = true;
+                }
+            }
+        }
+
+        String comentario = "";
+        correcto = false;
+        while (!correcto) {
+            System.out.println("Comentario:");
+            comentario = sc.nextLine().trim();
+            if (Validaciones.esTextoValido(comentario)) {
+                correcto = true;
+            } else {
+                System.out.println("Error: el comentario no puede estar vacio ni superar los 100 caracteres");
+            }
+        }
+
+        Seguimiento seguimiento = new Seguimiento();
+        seguimiento.setFecha(fecha);
+        seguimiento.setComentario(comentario);
+
+        boolean guardado = adopcionDao.anadirSeguimiento(id, seguimiento);
+        if (guardado) {
+            System.out.println("Seguimiento anadido correctamente");
+        } else {
+            System.out.println("No se ha podido anadir el seguimiento");
+        }
+    }
+
+    private void bajaAdopcion() {
+        System.out.println("Id de la adopcion a dar de baja:");
+        String texto = sc.nextLine().trim();
+
+        int id;
+        try {
+            id = Integer.parseInt(texto);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: el id debe ser un numero");
+            return;
+        }
+
+        Adopcion adopcion = adopcionDao.buscarPorId(id);
+        if (adopcion == null) {
+            System.out.println("Error: no existe ninguna adopcion con ese id");
+            return;
+        }
+
+        // Las adopciones aprobadas son el historico del refugio y no se pueden dar de baja
+        if (adopcion.getEstado().equals("aprobada")) {
+            System.out.println("Error: una adopcion aprobada forma parte del historico y no se puede dar de baja");
+            return;
+        }
+
+        if (adopcion.getEstado().equals("pendiente")) {
+            System.out.println("Esta solicitud esta pendiente: al darla de baja el animal volvera a estar disponible");
+        }
+
+        System.out.println("Seguro que quieres dar de baja la adopcion " + id + "? (s/n)");
+        String respuesta = sc.nextLine().trim();
+
+        if (!respuesta.equalsIgnoreCase("s")) {
+            System.out.println("Baja cancelada");
+            return;
+        }
+
+        boolean baja = adopcionDao.darDeBaja(id);
+        if (baja) {
+            System.out.println("Adopcion dada de baja correctamente");
+        } else {
+            System.out.println("No se ha podido dar de baja la adopcion");
         }
     }
 }
