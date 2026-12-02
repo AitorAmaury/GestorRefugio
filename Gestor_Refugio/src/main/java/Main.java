@@ -8,10 +8,14 @@ public class Main {
         ConexionMongo conexion = ConexionMongo.getInstancia();
 
         if (conexion.probarConexion()) {
-            CargadorDatos.cargarDatosIniciales();
+            try {
+                CargadorDatos.cargarDatosIniciales();
 
-            MenuPrincipal menu = new MenuPrincipal();
-            menu.iniciar();
+                MenuPrincipal menu = new MenuPrincipal();
+                menu.iniciar();
+            } catch (RuntimeException e) {
+                System.out.println("Error inesperado, la aplicacion se cerrara: " + e.getMessage());
+            }
         } else {
             System.out.println("La aplicacion no puede continuar sin la base de datos");
         }
